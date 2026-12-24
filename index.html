@@ -4,40 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090b13">
+  <meta name="description" content="Página de acesso para maiores de 18 anos.">
   <title>Online agora</title>
   <style>
-    :root { --accent:#b9ffbf; --line:rgba(255,255,255,.28); }
-    * { box-sizing:border-box; }
-    html, body { width:100%; height:100%; margin:0; overflow:hidden; }
-    body { background:#090b13; color:#fff; font-family:Arial, Helvetica, sans-serif; }
-    .backdrop { position:fixed; inset:0; overflow:hidden; background:#090b13; }
-    .backdrop video, .poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center; }
-    .poster { display:none; background:#090b13; }
-    .scrim { position:absolute; inset:0; background:rgba(0,0,0,.23); pointer-events:none; }
-    .topbar { position:fixed; z-index:3; top:0; left:0; right:0; height:62px; display:flex; align-items:center; padding:0 18px; border-bottom:1px solid rgba(255,255,255,.12); background:linear-gradient(to bottom, rgba(0,0,0,.45), transparent); }
-    .wordmark { display:inline-flex; align-items:center; gap:8px; color:#fff; text-decoration:none; font-weight:700; font-size:14px; letter-spacing:.2px; text-shadow:0 1px 8px #000; }
-    .brand-dot { width:9px; height:9px; border-radius:50%; background:#37ff5b; box-shadow:0 0 0 3px rgba(55,255,91,.18), 0 0 13px #37ff5b; }
-    .hero { position:fixed; inset:0; z-index:2; display:flex; align-items:flex-end; justify-content:center; padding:0 16px calc(70px + env(safe-area-inset-bottom)); pointer-events:none; }
-    .actions { width:min(310px, 100%); display:flex; flex-direction:column; justify-content:center; align-items:stretch; gap:9px; pointer-events:auto; }
-    .cta { width:100%; display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:0 17px; border-radius:5px; border:1px solid var(--line); color:#07110a; text-decoration:none; font-size:11px; font-weight:800; letter-spacing:.1px; white-space:nowrap; box-shadow:0 3px 15px rgba(0,0,0,.25); transition:filter .2s, transform .2s; }
-    .cta:hover { filter:brightness(1.1); transform:translateY(-1px); }
-    .cta-primary { background:rgba(229,255,231,.88); }
-    .cta-secondary { background:rgba(53,129,63,.86); color:#fff; }
-    .page-footer { position:fixed; z-index:3; bottom:0; left:0; right:0; display:flex; justify-content:flex-end; padding:0 19px calc(20px + env(safe-area-inset-bottom)); color:rgba(255,255,255,.52); font-size:8px; letter-spacing:1px; text-shadow:0 1px 5px #000; pointer-events:none; }
-    .dot-sep { color:#56d96f; margin:0 6px; }
-    .message { display:none; position:fixed; z-index:4; left:50%; top:50%; transform:translate(-50%,-50%); width:min(340px, calc(100% - 40px)); padding:24px; border-radius:14px; background:rgba(10,12,20,.94); border:1px solid rgba(255,255,255,.2); text-align:center; box-shadow:0 20px 70px #000; }
-    .message.show { display:block; }
-    .message h2 { margin:0 0 10px; font-size:20px; }
-    .message p { margin:0 0 18px; color:#b8bdca; font-size:13px; line-height:1.5; }
-    .message button { border:0; border-radius:8px; padding:11px 18px; background:#dfffe3; font-weight:700; cursor:pointer; }
-    @media (max-width:560px) {
-      .hero { padding-left:10px; padding-right:10px; padding-bottom:calc(63px + env(safe-area-inset-bottom)); }
-      .actions { width:min(310px,100%); gap:8px; }
-      .cta { flex:0 0 auto; min-width:0; padding:0 9px; font-size:10px; }
-      .topbar { height:54px; padding-left:14px; }
-      .page-footer { padding-right:14px; }
+    :root { --line: rgba(255,255,255,.28); }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: #090b13; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+
+    .backdrop { position: fixed; inset: 0; overflow: hidden; background: #090b13; }
+    .backdrop video, .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+    .poster { display: none; background: #090b13; }
+    .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.23); pointer-events: none; }
+
+    .topbar { position: fixed; z-index: 3; top: 0; left: 0; right: 0; height: 62px; display: flex; align-items: center; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.12); background: linear-gradient(to bottom, rgba(0,0,0,.45), transparent); }
+    .wordmark { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: .2px; text-shadow: 0 1px 8px #000; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: #37ff5b; box-shadow: 0 0 0 3px rgba(55,255,91,.18), 0 0 13px #37ff5b; }
+
+    .hero { position: fixed; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 16px calc(70px + env(safe-area-inset-bottom)); pointer-events: none; }
+    .actions { width: min(310px, 100%); display: flex; flex-direction: column; align-items: stretch; gap: 10px; pointer-events: auto; }
+    .cta { width: 100%; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: .15px; white-space: nowrap; cursor: pointer; transition: filter .2s, transform .2s; }
+    .cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .cta:active { transform: translateY(1px); }
+    .cta svg { width: 23px; height: 23px; flex: 0 0 23px; }
+
+    /* Modelo D: vidro neon verde */
+    .cta-primary { color: #c5ffdc; background: rgba(32,215,128,.22); border: 1px solid rgba(120,255,192,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 16px rgba(32,215,128,.52), 0 5px 0 #075a3c; }
+    /* Modelo D: vidro neon lilás */
+    .cta-secondary { color: #ffe8ff; background: rgba(207,103,238,.22); border: 1px solid rgba(240,174,255,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 16px rgba(211,93,240,.58), 0 5px 0 #67307b; }
+
+    .page-footer { position: fixed; z-index: 3; bottom: 0; left: 0; right: 0; display: flex; justify-content: flex-end; padding: 0 19px calc(20px + env(safe-area-inset-bottom)); color: rgba(255,255,255,.52); font-size: 8px; letter-spacing: 1px; text-shadow: 0 1px 5px #000; pointer-events: none; }
+    .dot-sep { color: #56d96f; margin: 0 6px; }
+
+    .message { display: none; position: fixed; z-index: 4; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(340px, calc(100% - 40px)); padding: 24px; border-radius: 14px; background: rgba(10,12,20,.94); border: 1px solid rgba(255,255,255,.2); text-align: center; box-shadow: 0 20px 70px #000; }
+    .message.show { display: block; }
+    .message h2 { margin: 0 0 10px; font-size: 20px; }
+    .message p { margin: 0 0 18px; color: #b8bdca; font-size: 13px; line-height: 1.5; }
+    .message button { border: 0; border-radius: 8px; padding: 11px 18px; background: #dfffe3; font-weight: 700; cursor: pointer; }
+
+    @media (max-width: 560px) {
+      .topbar { height: 54px; padding-left: 14px; }
+      .hero { padding-left: 12px; padding-right: 12px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+      .actions { width: min(320px, 100%); gap: 10px; }
+      .cta { min-height: 56px; padding: 0 14px; font-size: 14px; }
+      .cta svg { width: 24px; height: 24px; flex-basis: 24px; }
+      .page-footer { padding-right: 14px; }
     }
-    @media (min-width:561px) { .backdrop video { object-position:center center; } }
   </style>
 </head>
 <body>
@@ -54,17 +66,34 @@
 
   <main class="hero">
     <div class="actions">
-      <a id="buttonOne" class="cta cta-primary" href="#" target="_blank" rel="noopener">CHAMADA DE VÍDEO GRÁTIS</a>
-      <a id="buttonTwo" class="cta cta-secondary" href="#" target="_blank" rel="noopener">BAIXAR VÍDEOS GRÁTIS</a>
+      <a id="buttonOne" class="cta cta-primary" href="#" target="_blank" rel="noopener">
+        <!-- Ícone de câmera para chamada -->
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7" width="13" height="10" rx="2"></rect>
+          <path d="m16 10 5-3v10l-5-3z"></path>
+          <path d="M7 4h5"></path>
+        </svg>
+        <span>CHAMADA DE VÍDEO GRÁTIS</span>
+      </a>
+
+      <a id="buttonTwo" class="cta cta-secondary" href="#" target="_blank" rel="noopener">
+        <!-- Ícone de câmera para vídeos -->
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7" width="13" height="10" rx="2"></rect>
+          <path d="m16 10 5-3v10l-5-3z"></path>
+          <circle cx="9.5" cy="12" r="2.2"></circle>
+        </svg>
+        <span>BAIXAR VÍDEOS GRÁTIS</span>
+      </a>
     </div>
   </main>
 
-  
+  <footer class="page-footer"><span>FUNDO PERSONALIZÁVEL <span class="dot-sep">●</span> ONLINE</span></footer>
 
-  <div id="ageMessage" class="message">
-    <h2>Confirmação de idade</h2>
+  <div id="ageMessage" class="message" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <h2 id="ageTitle">Confirmação de idade</h2>
     <p>Esta página é destinada exclusivamente a maiores de 18 anos. Confirme sua idade para continuar.</p>
-    <button onclick="confirmarIdade()">Tenho 18 anos ou mais</button>
+    <button type="button" onclick="confirmarIdade()">Tenho 18 anos ou mais</button>
   </div>
 
   <script>
@@ -73,29 +102,35 @@
     const params = new URLSearchParams(window.location.search);
     const link1 = params.get("link1") || localStorage.getItem("linkBotao1") || PADRAO_1;
     const link2 = params.get("link2") || localStorage.getItem("linkBotao2") || PADRAO_2;
-    const b1 = document.getElementById("buttonOne");
-    const b2 = document.getElementById("buttonTwo");
+    const buttonOne = document.getElementById("buttonOne");
+    const buttonTwo = document.getElementById("buttonTwo");
     const ageMessage = document.getElementById("ageMessage");
-    b1.href = link1;
-    b2.href = link2;
 
-    function abrirComConfirmacao(event) {
+    buttonOne.href = link1;
+    buttonTwo.href = link2;
+
+    function pedirConfirmacao(event) {
       if (sessionStorage.getItem("idadeConfirmada") === "sim") return;
       event.preventDefault();
-      ageMessage.classList.add("show");
       sessionStorage.setItem("destinoPendente", event.currentTarget.href);
+      ageMessage.classList.add("show");
     }
+
     function confirmarIdade() {
       sessionStorage.setItem("idadeConfirmada", "sim");
       ageMessage.classList.remove("show");
       const destino = sessionStorage.getItem("destinoPendente");
-      if (destino) { sessionStorage.removeItem("destinoPendente"); window.open(destino, "_blank", "noopener"); }
+      sessionStorage.removeItem("destinoPendente");
+      if (destino) window.open(destino, "_blank", "noopener");
     }
-    b1.addEventListener("click", abrirComConfirmacao);
-    b2.addEventListener("click", abrirComConfirmacao);
 
-    const video = document.getElementById("heroVideo");
-    video.play().catch(() => {});
+    buttonOne.addEventListener("click", pedirConfirmacao);
+    buttonTwo.addEventListener("click", pedirConfirmacao);
+
+    const heroVideo = document.getElementById("heroVideo");
+    heroVideo.play().catch(function () {
+      // Alguns Androids aguardam uma interação do usuário antes de reproduzir vídeo.
+    });
   </script>
 </body>
 </html>
