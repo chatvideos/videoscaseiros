@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f2a44 0%, #0d1117 60%);
+      color: #e6edf3;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 18px;
+      padding: 48px 36px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .icon {
+      width: 72px; height: 72px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2ea043, #1a7f37);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px;
+    }
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    p { color: #8b949e; margin-bottom: 32px; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      background: #2ea043;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 36px;
+      border-radius: 12px;
+      transition: background .2s, transform .1s;
+    }
+    .btn:hover { background: #3fb950; }
+    .btn:active { transform: scale(.97); }
+    .status {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #484f58;
+      word-break: break-all;
+    }
+    .admin-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #6e7681;
+      text-decoration: none;
+    }
+    .admin-link:hover { color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">&#11015;&#65039;</div>
+    <h1>Download disponível</h1>
+    <p>Clique no botão abaixo para fazer o download.</p>
+    <a id="downloadBtn" class="btn" href="#" target="_blank" rel="noopener">BAIXAR AGORA</a>
+    <div id="status" class="status"></div>
+    <a class="admin-link" href="admin.html">Painel administrativo</a>
+  </div>
+
+  <script>
+    // Link padrão (usado quando nenhum link foi salvo no painel)
+    const LINK_PADRAO = "https://www.google.com";
+
+    function getLinkAtual() {
+      // 1) Link enviado na URL:  ?link=https://exemplo.com
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("link")) return params.get("link");
+
+      // 2) Link salvo pelo painel
+      const salvo = localStorage.getItem("linkDownload");
+      if (salvo) return salvo;
+
+      // 3) Link padrão
+      return LINK_PADRAO;
+    }
+
+    const link = getLinkAtual();
+    document.getElementById("downloadBtn").href = link;
+    document.getElementById("status").textContent = "Destino atual: " + link;
+  </script>
+</body>
+</html>

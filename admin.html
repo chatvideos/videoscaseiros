@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel administrativo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 36px;
+      max-width: 520px;
+      width: 100%;
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .sub { color: #8b949e; font-size: 14px; margin-bottom: 26px; }
+    label { display: block; font-size: 14px; margin-bottom: 8px; color: #c9d1d9; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      color: #e6edf3;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: #2ea043; }
+    .row { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+    button {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary { background: #2ea043; color: #fff; }
+    .primary:hover { background: #3fb950; }
+    .secondary { background: #21262d; color: #e6edf3; border: 1px solid #30363d; }
+    .secondary:hover { background: #30363d; }
+    .msg { margin-top: 16px; font-size: 14px; min-height: 20px; }
+    .ok { color: #3fb950; }
+    .erro { color: #f85149; }
+    .atual {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid #21262d;
+      font-size: 13px;
+      color: #8b949e;
+      word-break: break-all;
+    }
+    .aviso {
+      margin-top: 22px;
+      background: #2d2211;
+      border: 1px solid #9e6a03;
+      color: #e3b341;
+      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+    .oculto { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Tela de login -->
+    <div id="login">
+      <h1>Painel administrativo</h1>
+      <div class="sub">Informe a senha para continuar.</div>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" placeholder="Digite a senha">
+      <div class="row">
+        <button class="primary" onclick="entrar()">Entrar</button>
+      </div>
+      <div id="msgLogin" class="msg"></div>
+    </div>
+
+    <!-- Tela do painel -->
+    <div id="painel" class="oculto">
+      <h1>Alterar link do botão</h1>
+      <div class="sub">Cole o novo endereço e clique em salvar.</div>
+      <label for="novoLink">Link do botão "Baixar"</label>
+      <input id="novoLink" type="url" placeholder="https://exemplo.com/arquivo.zip">
+      <div class="row">
+        <button class="primary" onclick="salvar()">Salvar alteração</button>
+        <button class="secondary" onclick="restaurar()">Restaurar padrão</button>
+      </div>
+      <div id="msg" class="msg"></div>
+      <div class="atual">Link atual: <span id="atual"></span></div>
+      <div class="aviso">
+        <strong>Versão de teste:</strong> as alterações ficam salvas apenas neste navegador (neste computador).
+        Outras pessoas que abrirem a página continuarão vendo o link padrão.
+        O botão de testar abaixo envia o link pela URL, para você conferir a troca funcionando.
+      </div>
+      <div class="row">
+        <button class="secondary" onclick="testar()">Testar na página pública</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // ALTERE A SENHA DO PAINEL AQUI
+    // =====================================================
+    const SENHA_ADMIN = "1234";
+
+    const LINK_PADRAO = "https://www.google.com";
+
+    const login = document.getElementById("login");
+    const painel = document.getElementById("painel");
+    const campo = document.getElementById("novoLink");
+    const msg = document.getElementById("msg");
+    const atual = document.getElementById("atual");
+
+    function linkAtual() {
+      return localStorage.getItem("linkDownload") || LINK_PADRAO;
+    }
+
+    function mostrarAtual() {
+      atual.textContent = linkAtual();
+      campo.value = linkAtual();
+    }
+
+    function entrar() {
+      const senha = document.getElementById("senha").value;
+      if (senha === SENHA_ADMIN) {
+        login.classList.add("oculto");
+        painel.classList.remove("oculto");
+        mostrarAtual();
+      } else {
+        const m = document.getElementById("msgLogin");
+        m.textContent = "Senha incorreta.";
+        m.className = "msg erro";
+      }
+    }
+
+    function urlValida(url) {
+      try {
+        const u = new URL(url);
+        return u.protocol === "http:" || u.protocol === "https:";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function salvar() {
+      const link = campo.value.trim();
+      if (!urlValida(link)) {
+        msg.textContent = "Digite um link válido começando com https:// ou http://";
+        msg.className = "msg erro";
+        return;
+      }
+      localStorage.setItem("linkDownload", link);
+      msg.textContent = "Link salvo com sucesso!";
+      msg.className = "msg ok";
+      mostrarAtual();
+    }
+
+    function restaurar() {
+      localStorage.removeItem("linkDownload");
+      msg.textContent = "Link padrão restaurado.";
+      msg.className = "msg ok";
+      mostrarAtual();
+    }
+
+    function testar() {
+      const link = campo.value.trim();
+      const base = window.location.href.replace(/admin\.html.*$/, "");
+      if (urlValida(link)) {
+        window.open(base + "?link=" + encodeURIComponent(link), "_blank");
+      } else {
+        window.open(base + "index.html", "_blank");
+      }
+    }
+
+    document.getElementById("senha").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") entrar();
+    });
+  </script>
+</body>
+</html>
