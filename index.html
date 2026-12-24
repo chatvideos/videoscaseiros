@@ -100,14 +100,28 @@
     const PADRAO_1 = "https://www.google.com";
     const PADRAO_2 = "https://www.google.com";
     const params = new URLSearchParams(window.location.search);
-    const link1 = params.get("link1") || localStorage.getItem("linkBotao1") || PADRAO_1;
-    const link2 = params.get("link2") || localStorage.getItem("linkBotao2") || PADRAO_2;
     const buttonOne = document.getElementById("buttonOne");
     const buttonTwo = document.getElementById("buttonTwo");
     const ageMessage = document.getElementById("ageMessage");
 
-    buttonOne.href = link1;
-    buttonTwo.href = link2;
+    function linksAtuais() {
+      return {
+        primeiro: params.get("link1") || localStorage.getItem("linkBotao1") || PADRAO_1,
+        segundo: params.get("link2") || localStorage.getItem("linkBotao2") || PADRAO_2
+      };
+    }
+
+    function atualizarLinks() {
+      const links = linksAtuais();
+      if (buttonOne.href !== new URL(links.primeiro, window.location.href).href) buttonOne.href = links.primeiro;
+      if (buttonTwo.href !== new URL(links.segundo, window.location.href).href) buttonTwo.href = links.segundo;
+    }
+
+    atualizarLinks();
+    // Verifica a cada 10 segundos sem recarregar a página nem interromper o vídeo.
+    window.setInterval(atualizarLinks, 10000);
+    // Se o painel for salvo em outra aba do mesmo navegador, atualiza imediatamente.
+    window.addEventListener("storage", atualizarLinks);
 
     function pedirConfirmacao(event) {
       if (sessionStorage.getItem("idadeConfirmada") === "sim") return;
