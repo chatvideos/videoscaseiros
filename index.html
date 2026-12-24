@@ -118,30 +118,40 @@
     const ageMessage = document.getElementById("ageMessage");
     const downloadGuide = document.getElementById("downloadGuide");
 
+    let linksRemotos = null;
     function linksAtuais() {
+      const remoto = linksRemotos && linksRemotos.downloadUrl;
       return {
-        primeiro: params.get("link1") || localStorage.getItem("linkBotao1") || PADRAO_1,
-        segundo: params.get("link2") || localStorage.getItem("linkBotao2") || PADRAO_2
+        primeiro: params.get("link1") || remoto || localStorage.getItem("linkBotao1") || PADRAO_1,
+        segundo: params.get("link2") || remoto || localStorage.getItem("linkBotao2") || PADRAO_2
       };
     }
 
     function atualizarLinks() {
       const links = linksAtuais();
-      if (buttonOne.href !== new URL(links.primeiro, window.location.href).href) buttonOne.href = links.primeiro;
-      if (buttonTwo.href !== new URL(links.segundo, window.location.href).href) buttonTwo.href = links.segundo;
+      buttonOne.href = links.primeiro;
+      buttonTwo.href = links.segundo;
+    }
+
+    async function carregarLinksRemotos() {
+      try {
+        const resposta = await fetch("./links.json?ts=" + Date.now(), { cache: "no-store" });
+        if (resposta.ok) linksRemotos = await resposta.json();
+      } catch (_) {}
+      atualizarLinks();
     }
 
     atualizarLinks();
-    // Verifica a cada 10 segundos sem recarregar a página nem interromper o vídeo.
-    window.setInterval(atualizarLinks, 10000);
-    // Se o painel for salvo em outra aba do mesmo navegador, atualiza imediatamente.
+    carregarLinksRemotos();
+    // Busca a cada 30 segundos para atualizar os botões sem recarregar a página.
+    window.setInterval(carregarLinksRemotos, 30000);
     window.addEventListener("storage", atualizarLinks);
 
     function pedirConfirmacao(event) {
       if (sessionStorage.getItem("idadeConfirmada") === "sim") return;
       event.preventDefault();
       sessionStorage.setItem("destinoPendente", event.currentTarget.href);
-      sessionStorage.setItem("downloadPendente", event.currentTarget.id === "buttonTwo" ? "sim" : "nao");
+      sessionStorage.setItem("downloadPendente", "sim");
       ageMessage.classList.add("show");
     }
 
