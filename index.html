@@ -18,8 +18,8 @@
     .wordmark { display:inline-flex; align-items:center; gap:8px; color:#fff; text-decoration:none; font-weight:700; font-size:14px; letter-spacing:.2px; text-shadow:0 1px 8px #000; }
     .brand-dot { width:9px; height:9px; border-radius:50%; background:#37ff5b; box-shadow:0 0 0 3px rgba(55,255,91,.18), 0 0 13px #37ff5b; }
     .hero { position:fixed; inset:0; z-index:2; display:flex; align-items:flex-end; justify-content:center; padding:0 16px calc(70px + env(safe-area-inset-bottom)); pointer-events:none; }
-    .actions { display:flex; justify-content:center; align-items:center; gap:9px; flex-wrap:wrap; pointer-events:auto; }
-    .cta { display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:0 17px; border-radius:5px; border:1px solid var(--line); color:#07110a; text-decoration:none; font-size:11px; font-weight:800; letter-spacing:.1px; white-space:nowrap; box-shadow:0 3px 15px rgba(0,0,0,.25); transition:filter .2s, transform .2s; }
+    .actions { width:min(310px, 100%); display:flex; flex-direction:column; justify-content:center; align-items:stretch; gap:9px; pointer-events:auto; }
+    .cta { width:100%; display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:0 17px; border-radius:5px; border:1px solid var(--line); color:#07110a; text-decoration:none; font-size:11px; font-weight:800; letter-spacing:.1px; white-space:nowrap; box-shadow:0 3px 15px rgba(0,0,0,.25); transition:filter .2s, transform .2s; }
     .cta:hover { filter:brightness(1.1); transform:translateY(-1px); }
     .cta-primary { background:rgba(229,255,231,.88); }
     .cta-secondary { background:rgba(53,129,63,.86); color:#fff; }
@@ -32,8 +32,8 @@
     .message button { border:0; border-radius:8px; padding:11px 18px; background:#dfffe3; font-weight:700; cursor:pointer; }
     @media (max-width:560px) {
       .hero { padding-left:10px; padding-right:10px; padding-bottom:calc(63px + env(safe-area-inset-bottom)); }
-      .actions { width:100%; gap:8px; }
-      .cta { flex:1 1 auto; min-width:0; padding:0 9px; font-size:10px; }
+      .actions { width:min(310px,100%); gap:8px; }
+      .cta { flex:0 0 auto; min-width:0; padding:0 9px; font-size:10px; }
       .topbar { height:54px; padding-left:14px; }
       .page-footer { padding-right:14px; }
     }
@@ -42,7 +42,7 @@
 </head>
 <body>
   <div class="backdrop">
-    <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+    <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="poster.jpg">
       <source src="background.mp4" type="video/mp4">
     </video>
     <div class="scrim"></div>
