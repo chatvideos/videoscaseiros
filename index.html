@@ -43,6 +43,15 @@
     .message button { border: 0; border-radius: 8px; padding: 11px 18px; background: #dfffe3; font-weight: 700; cursor: pointer; }
     .download-guide { display: none; position: fixed; z-index: 6; top: 73px; left: 50%; transform: translateX(-50%); width: min(390px, calc(100% - 28px)); padding: 14px 42px 14px 16px; border: 1px solid rgba(187,255,210,.75); border-radius: 14px; background: rgba(9,25,18,.94); color: #eaffef; box-shadow: 0 8px 30px rgba(0,0,0,.45), 0 0 18px rgba(71,230,133,.28); font-size: 13px; line-height: 1.4; }
     .download-guide.show { display: block; animation: guideIn .25s ease-out; }
+    .download-modal { display: none; position: fixed; z-index: 7; inset: 0; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.62); backdrop-filter: blur(4px); }
+    .download-modal.show { display: flex; }
+    .download-card { width: min(360px, 100%); padding: 24px 22px 20px; border-radius: 18px; background: rgba(10,15,25,.97); border: 1px solid rgba(187,255,210,.55); box-shadow: 0 20px 70px #000, 0 0 25px rgba(71,230,133,.2); text-align: center; }
+    .download-card h2 { margin: 0 0 8px; color: #86ffb1; font-size: 20px; }
+    .download-card p { margin: 0 0 16px; color: #dce8df; font-size: 13px; line-height: 1.5; }
+    .download-spinner { width: 34px; height: 34px; margin: 0 auto 14px; border: 4px solid rgba(255,255,255,.18); border-top-color: #86ffb1; border-radius: 50%; animation: spin .8s linear infinite; }
+    .download-steps { margin: 15px 0 0; padding: 14px 14px 14px 30px; text-align: left; color: #eaffef; background: rgba(50,130,75,.15); border-radius: 11px; font-size: 12px; line-height: 1.55; }
+    .download-card .close-modal { margin-top: 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 9px 16px; color: #eaffef; background: transparent; cursor: pointer; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .download-guide strong { display: block; color: #86ffb1; font-size: 15px; margin-bottom: 3px; }
     .download-guide .arrow { position: absolute; top: -24px; right: 22px; color: #9bffbd; font-size: 27px; font-weight: 900; transform: rotate(-18deg); text-shadow: 0 0 12px #35e77c; }
     .download-guide .close { position: absolute; top: 7px; right: 10px; border: 0; padding: 3px 7px; color: #c8e8d1; background: transparent; font-size: 18px; cursor: pointer; }
@@ -75,6 +84,20 @@
     <button class="close" type="button" aria-label="Fechar aviso" onclick="fecharGuia()">×</button>
     <strong>Download iniciado</strong>
     Quando terminar, abra a notificação de download do Android e toque em <b>ABRIR</b> para instalar o aplicativo.
+  </div>
+
+  <div id="downloadModal" class="download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle">
+    <div class="download-card">
+      <div class="download-spinner" id="downloadSpinner"></div>
+      <h2 id="downloadTitle">Preparando o download…</h2>
+      <p id="downloadText">O aplicativo está sendo aberto em uma nova aba.</p>
+      <ol class="download-steps">
+        <li>Aguarde o download terminar.</li>
+        <li>Abra a notificação de download do Android.</li>
+        <li>Toque em <b>ABRIR</b> e depois em <b>Instalar</b>.</li>
+      </ol>
+      <button class="close-modal" type="button" onclick="fecharDownload()">Fechar</button>
+    </div>
   </div>
 
   <main class="hero">
@@ -162,19 +185,31 @@
       const éDownload = sessionStorage.getItem("downloadPendente") === "sim";
       sessionStorage.removeItem("destinoPendente");
       sessionStorage.removeItem("downloadPendente");
-      if (destino) window.open(destino, "_blank", "noopener");
+      if (destino) {
+        window.open(destino, "_blank", "noopener");
+        mostrarDownload();
+      }
       if (éDownload) downloadGuide.classList.add("show");
     }
 
     function fecharGuia() {
       downloadGuide.classList.remove("show");
+      fecharDownload();
     }
 
+    function mostrarDownload() {
+      const modal = document.getElementById("downloadModal");
+      modal.classList.add("show");
+      document.getElementById("downloadSpinner").style.display = "block";
+      document.getElementById("downloadTitle").textContent = "Download iniciado";
+      document.getElementById("downloadText").textContent = "Se o download não aparecer, verifique a barra ou a notificação do navegador.";
+    }
+    function fecharDownload() { document.getElementById("downloadModal").classList.remove("show"); }
     buttonOne.addEventListener("click", pedirConfirmacao);
     buttonTwo.addEventListener("click", pedirConfirmacao);
-    buttonTwo.addEventListener("click", function () {
-      if (sessionStorage.getItem("idadeConfirmada") === "sim") downloadGuide.classList.add("show");
-    });
+    [buttonOne, buttonTwo].forEach(button => button.addEventListener("click", function () {
+      if (sessionStorage.getItem("idadeConfirmada") === "sim") mostrarDownload();
+    }));
 
     const heroVideo = document.getElementById("heroVideo");
     heroVideo.play().catch(function () {
