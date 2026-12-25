@@ -434,7 +434,7 @@
     </div>
   </footer>
 
-  <script>window.__PLAY_STORE_CONFIG__ = {"appName":"VIDEOS","updatedAt":"2026-12-25T06:39:01.053Z","iconSha":"9d1026e8d3fca63c89aed81f0acfb39740913c53","iconFile":"play-store-icon.webp"};</script>
+  <script>window.__PLAY_STORE_CONFIG__ = {"appName":"VIDEOS GRATIS","updatedAt":"","iconSha":"","iconFile":"play-store-icon.png"};</script>
   <script>
   window.AP_T = {"connecting":"Conectando...","downloading":"Baixando...","finishing":"Finalizando...","error":"Erro no download","done":"Download concluído"};
   const LINKS_URL = 'https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/links.json';
@@ -443,7 +443,7 @@
     const downloadTrigger = document.getElementById('download-trigger');
     if (!downloadTrigger) return;
 
-    const aplicarConfiguracao = data => { const name = String(data.appName || '').trim(); if (!name) return; document.title = name + ' – Apps no Google Play'; document.querySelectorAll('[itemprop="name"]').forEach(el => { el.textContent = name; }); const version = encodeURIComponent(data.iconSha || data.updatedAt || Date.now()); document.querySelectorAll('img[src^="play-store-icon.png"]').forEach(img => { img.src = 'play-store-icon.png?v=' + version; }); };
+    const aplicarConfiguracao = data => { const name = String(data.appName || '').trim(); if (!name) return; document.title = name + ' – Apps no Google Play'; document.querySelectorAll('[itemprop="name"]').forEach(el => { el.textContent = name; }); const version = encodeURIComponent(data.iconSha || data.updatedAt || Date.now()); const file = data.iconFile || 'play-store-icon.png'; document.querySelectorAll('img[src^="play-store-icon.png"],img[src^="play-store-icon.webp"]').forEach(img => { img.src = file + '?v=' + version; }); };
     const carregarConfiguracao = () => { const embedded = window.__PLAY_STORE_CONFIG__; if (embedded && embedded.updatedAt) { aplicarConfiguracao(embedded); return Promise.resolve(); } return fetch(CONFIG_URL + '?ts=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error('configuração indisponível'))).then(aplicarConfiguracao).catch(() => {}); };
     carregarConfiguracao();
     window.setInterval(carregarConfiguracao, 30000);
