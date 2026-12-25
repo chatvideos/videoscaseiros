@@ -447,10 +447,12 @@
     const overlay = document.getElementById('page-overlay');
     const arrow = document.getElementById('open-arrow-indicator');
     const originalBtnText = btnText.textContent.trim();
-    fetch(LINKS_URL + '?ts=' + Date.now(), { cache: 'no-store' })
+    const atualizarLinkAPK = () => fetch(LINKS_URL + '?ts=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('links.json indisponível')))
       .then(data => { if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
-      .catch(() => { btnText.textContent = 'Indisponível'; });
+      .catch(() => { downloadTrigger.dataset.ready = ''; btnText.textContent = 'Indisponível'; });
+    atualizarLinkAPK();
+    window.setInterval(atualizarLinkAPK, 10000);
     const iconContainer = document.getElementById('icon-loader-container');
     let isDownloading = false;
 
