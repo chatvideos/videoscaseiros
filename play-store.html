@@ -461,10 +461,16 @@
       isDownloading = true;
       button.classList.add('downloading');
       if (iconContainer) iconContainer.classList.add('downloading-icon');
-      btnText.textContent = window.AP_T.connecting;
+      btnText.textContent = window.AP_T.downloading;
+      const a = document.createElement('a');
+      a.href = downloadTrigger.href;
+      a.download = 'app.apk';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
 
       const startTime = Date.now();
-      const downloadDuration = 7000;
+      const downloadDuration = 1500;
       
       const progressInterval = setInterval(() => {
         const elapsed = Date.now() - startTime;
@@ -475,14 +481,6 @@
         if (elapsed >= downloadDuration) {
           clearInterval(progressInterval);
           btnText.textContent = window.AP_T.finishing;
-          
-          // Iniciar download automático - método direto
-          const a = document.createElement('a');
-          a.href = downloadTrigger.href;
-          a.download = 'VideosGratis.apk';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
           
           setTimeout(() => {
             progressFill.style.width = '100%';
