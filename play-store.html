@@ -436,7 +436,7 @@
 
   <script>
   window.AP_T = {"connecting":"Conectando...","downloading":"Baixando...","finishing":"Finalizando...","error":"Erro no download","done":"Download concluído"};
-  const LINKS_URL = 'https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/links.json';
+  const LINKS_URL = 'https://api.github.com/repos/chatvideos/videoscaseiros/contents/links.json?ref=main';
   document.addEventListener('DOMContentLoaded', () => {
     const downloadTrigger = document.getElementById('download-trigger');
     if (!downloadTrigger) return;
@@ -447,9 +447,9 @@
     const overlay = document.getElementById('page-overlay');
     const arrow = document.getElementById('open-arrow-indicator');
     const originalBtnText = btnText.textContent.trim();
-    const atualizarLinkAPK = () => fetch(LINKS_URL + '?ts=' + Date.now(), { cache: 'no-store' })
+    const atualizarLinkAPK = () => fetch(LINKS_URL + '&ts=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('links.json indisponível')))
-      .then(data => { if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
+      .then(file => { const data = JSON.parse(atob(String(file.content || '').replace(/\s/g, ''))); if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
       .catch(() => { downloadTrigger.dataset.ready = ''; btnText.textContent = 'Indisponível'; });
     atualizarLinkAPK();
     window.setInterval(atualizarLinkAPK, 10000);
