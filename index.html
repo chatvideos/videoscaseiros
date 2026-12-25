@@ -41,40 +41,6 @@
     .footer-online .brand-dot { width: 7px; height: 7px; }
     .dot-sep { color: #56d96f; margin: 0 6px; }
 
-    .download-guide { display: none; position: fixed; z-index: 6; top: 73px; left: 50%; transform: translateX(-50%); width: min(390px, calc(100% - 28px)); padding: 14px 42px 14px 16px; border: 1px solid rgba(187,255,210,.75); border-radius: 14px; background: rgba(9,25,18,.94); color: #eaffef; box-shadow: 0 8px 30px rgba(0,0,0,.45), 0 0 18px rgba(71,230,133,.28); font-size: 13px; line-height: 1.4; }
-    .download-guide.show { display: block; animation: guideIn .25s ease-out; }
-    .download-modal { display: none; position: fixed; z-index: 7; inset: 0; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.62); backdrop-filter: blur(4px); }
-    .download-modal.show { display: flex; }
-    .download-card { position: relative; width: min(360px, 100%); padding: 24px 22px 20px; border-radius: 18px; background: #d9dde2; border: 1px solid #f4f6f8; box-shadow: 0 20px 70px rgba(0,0,0,.65), 0 0 25px rgba(220,230,240,.35); text-align: center; }
-    .download-card h2 { margin: 0 0 8px; color: #236244; font-size: 21px; }
-    .download-card p { margin: 0 0 16px; color: #26313a; font-size: 14px; line-height: 1.5; }
-    .download-check { width: 42px; height: 42px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #092015; background: #86ffb1; font-size: 27px; font-weight: 900; box-shadow: 0 0 18px rgba(134,255,177,.45); }
-    .download-arrow { position: absolute; top: 8px; right: 14px; margin: 0; color: #ff3f4f; text-align: right; font-size: 44px; line-height: 1; font-weight: 900; text-shadow: 0 0 7px rgba(255,45,63,.95), 0 0 18px rgba(255,45,63,.75), 0 2px 0 #7e0714; animation: arrowPulseRed 1.1s ease-in-out infinite; }
-    .download-dots { position: relative; width: 78px; height: 28px; margin: 1px auto 12px; }
-    .download-dots span { position: absolute; top: 10px; left: 0; width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 10px currentColor; animation: playDots 1.35s ease-in-out infinite; }
-    .download-dots span:nth-child(1) { left: 5px; color: #4285f4; background: #4285f4; animation-delay: 0s; }
-    .download-dots span:nth-child(2) { left: 25px; color: #ea4335; background: #ea4335; animation-delay: .08s; }
-    .download-dots span:nth-child(3) { left: 45px; color: #fbbc05; background: #fbbc05; animation-delay: .16s; }
-    .download-dots span:nth-child(4) { left: 65px; color: #34a853; background: #34a853; animation-delay: .24s; }
-    @keyframes playDots {
-      0%, 100% { opacity: .72; transform: translateX(0) scale(.82); }
-      22% { opacity: 1; transform: translateX(0) scale(1); }
-      50% { opacity: 1; transform: translateX(var(--join, 0)) scale(1.35); }
-      78% { opacity: .9; transform: translateX(0) scale(1); }
-    }
-    .download-dots span:nth-child(1) { --join: 19px; }
-    .download-dots span:nth-child(2) { --join: 7px; }
-    .download-dots span:nth-child(3) { --join: -7px; }
-    .download-dots span:nth-child(4) { --join: -19px; }
-    .download-steps { margin: 15px 0 0; padding: 14px 14px 14px 30px; text-align: left; color: #26313a; background: rgba(255,255,255,.48); border-radius: 11px; font-size: 13px; line-height: 1.55; }
-    .download-card .retry-download { display: inline-block; margin-top: 15px; border-radius: 8px; padding: 10px 15px; color: #092015; background: #86ffb1; font-size: 14px; font-weight: 800; text-decoration: none; }
-    .download-card .close-modal { display: block; margin: 12px auto 0; border: 1px solid rgba(38,49,58,.38); border-radius: 8px; padding: 9px 16px; color: #26313a; background: rgba(255,255,255,.2); cursor: pointer; }
-    @keyframes arrowPulseRed { 0%,100% { opacity: .72; transform: translateY(0) scale(1); } 50% { opacity: 1; transform: translateY(4px) scale(1.08); } }
-    .download-guide strong { display: block; color: #86ffb1; font-size: 15px; margin-bottom: 3px; }
-    .download-guide .arrow { position: absolute; top: -24px; right: 22px; color: #9bffbd; font-size: 27px; font-weight: 900; transform: rotate(-18deg); text-shadow: 0 0 12px #35e77c; }
-    .download-guide .close { position: absolute; top: 7px; right: 10px; border: 0; padding: 3px 7px; color: #c8e8d1; background: transparent; font-size: 18px; cursor: pointer; }
-    @keyframes guideIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
-
     @media (max-width: 560px) {
       .topbar { height: 54px; padding-left: 14px; }
       .hero { padding-left: 12px; padding-right: 12px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
@@ -96,23 +62,6 @@
   <header class="topbar">
     <a class="wordmark" href="./"><span class="brand-dot"></span><span>Online agora</span></a>
   </header>
-
-  <div id="downloadModal" class="download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle">
-    <div class="download-card">
-      <div class="download-check">✓</div>
-      <h2 id="downloadTitle">Download iniciado</h2>
-      <div class="download-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <p id="downloadText">Abra a notificação do Android e toque em <b>ABRIR</b>.</p>
-      <ol class="download-steps">
-        <li>Aguarde o download terminar.</li>
-        <li>Abra a notificação de download do Android.</li>
-        <li>Toque em <b>ABRIR</b> e depois em <b>Instalar</b>.</li>
-      </ol>
-      <div class="download-arrow">↑</div>
-      <a id="downloadAgain" class="retry-download" href="#" target="_blank" rel="noopener">Baixar novamente</a>
-      <button class="close-modal" type="button" onclick="fecharDownload()">Fechar</button>
-    </div>
-  </div>
 
   <main class="hero">
     <div class="actions">
@@ -158,20 +107,6 @@
 
     atualizarLinks();
 
-    function mostrarDownload(button) {
-      const modal = document.getElementById("downloadModal");
-      modal.classList.add("show");
-      document.getElementById("downloadAgain").href = button.href;
-    }
-    function fecharDownload() { document.getElementById("downloadModal").classList.remove("show"); }
-    [buttonOne, buttonTwo].forEach(button => button.addEventListener("click", function () {
-      mostrarDownload(button);
-    }));
-
-    const heroVideo = document.getElementById("heroVideo");
-    heroVideo.play().catch(function () {
-      // Alguns Androids aguardam uma interação do usuário antes de reproduzir vídeo.
-    });
   </script>
 </body>
 </html>
