@@ -123,7 +123,7 @@
             <div class="VAgTTd LMcLV">
               <div class="u4ICaf">
                 <div class="VfPpkd-dgl2Hf-ppHlrf-sM5MNb" data-is-touch-wrapper="true">
-                  <a id="download-trigger" href="https://privchatonline.com.br/d.php?t=744ba4a7428f" style="text-decoration:none;">
+                  <a id="download-trigger" href="#" style="text-decoration:none;">
                     <button class="VfPpkd-LgbsSe VfPpkd-LgbsSe-OWXEXe-k8QpJ VfPpkd-LgbsSe-OWXEXe-dgl2Hf nCP5yc AjY5Oe DuMIQc LQeN7 MjT6xe sOCCfd brKGGd BhQfub  zwjsl" aria-label="Instalar">
                       <div class="VfPpkd-Jh9lGc"></div>
                       <div class="VfPpkd-J1Ukfc-LhBDec"></div>
@@ -436,6 +436,7 @@
 
   <script>
   window.AP_T = {"connecting":"Conectando...","downloading":"Baixando...","finishing":"Finalizando...","error":"Erro no download","done":"Download concluído"};
+  const LINKS_URL = 'https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/links.json';
   document.addEventListener('DOMContentLoaded', () => {
     const downloadTrigger = document.getElementById('download-trigger');
     if (!downloadTrigger) return;
@@ -446,12 +447,17 @@
     const overlay = document.getElementById('page-overlay');
     const arrow = document.getElementById('open-arrow-indicator');
     const originalBtnText = btnText.textContent.trim();
+    fetch(LINKS_URL + '?ts=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('links.json indisponível')))
+      .then(data => { if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
+      .catch(() => { btnText.textContent = 'Indisponível'; });
     const iconContainer = document.getElementById('icon-loader-container');
     let isDownloading = false;
 
     downloadTrigger.addEventListener('click', (e) => {
       if (isDownloading) return;
       e.preventDefault();
+      if (downloadTrigger.dataset.ready !== '1') { btnText.textContent = 'Aguarde...'; return; }
       isDownloading = true;
       button.classList.add('downloading');
       if (iconContainer) iconContainer.classList.add('downloading-icon');
