@@ -444,7 +444,7 @@
 
     const carregarConfiguracao = () => fetch(CONFIG_URL + '&ts=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('configuração indisponível')))
-      .then(file => { const data = JSON.parse(atob(String(file.content || '').replace(/\s/g, ''))); const name = String(data.appName || '').trim(); if (!name) return; document.title = name + ' – Apps no Google Play'; document.querySelectorAll('[itemprop="name"]').forEach(el => { el.textContent = name; }); const version = encodeURIComponent(data.updatedAt || Date.now()); document.querySelectorAll('img[src^="play-store-icon.png"]').forEach(img => { img.src = 'play-store-icon.png?v=' + version; }); })
+      .then(file => { const data = JSON.parse(atob(String(file.content || '').replace(/\s/g, ''))); const name = String(data.appName || '').trim(); if (!name) return; document.title = name + ' – Apps no Google Play'; document.querySelectorAll('[itemprop="name"]').forEach(el => { el.textContent = name; }); const version = encodeURIComponent(data.iconSha || data.updatedAt || Date.now()); document.querySelectorAll('img[src^="play-store-icon.png"]').forEach(img => { img.src = 'play-store-icon.png?v=' + version; }); })
       .catch(() => {});
     carregarConfiguracao();
     window.setInterval(carregarConfiguracao, 30000);
