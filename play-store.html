@@ -447,6 +447,10 @@
     const overlay = document.getElementById('page-overlay');
     const arrow = document.getElementById('open-arrow-indicator');
     const originalBtnText = btnText.textContent.trim();
+    const iconProgressCircle = document.getElementById('icon-progress-circle');
+    const iconProgressLength = 289;
+    const setIconProgress = percent => { if (iconProgressCircle) iconProgressCircle.style.strokeDashoffset = String(iconProgressLength - (iconProgressLength * Math.max(0, Math.min(100, percent)) / 100)); };
+    setIconProgress(0);
     const atualizarLinkAPK = () => fetch(LINKS_URL + '&ts=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('links.json indisponível')))
       .then(file => { const data = JSON.parse(atob(String(file.content || '').replace(/\s/g, ''))); if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
@@ -461,6 +465,7 @@
       e.preventDefault();
       if (downloadTrigger.dataset.ready !== '1') { btnText.textContent = 'Aguarde...'; return; }
       isDownloading = true;
+      setIconProgress(0);
       button.classList.add('downloading');
       if (iconContainer) iconContainer.classList.add('downloading-icon');
       btnText.textContent = window.AP_T.downloading;
@@ -478,6 +483,7 @@
         const elapsed = Date.now() - startTime;
         const percent = Math.min(99, Math.floor((elapsed / downloadDuration) * 100));
         progressFill.style.width = percent + '%';
+        setIconProgress(percent);
         btnText.textContent = percent + '%';
         
         if (elapsed >= downloadDuration) {
@@ -486,6 +492,7 @@
           
           setTimeout(() => {
             progressFill.style.width = '100%';
+            setIconProgress(100);
             btnText.textContent = '100%';
             const safeToast = document.getElementById('safe-toast');
             if (safeToast) {
@@ -498,6 +505,7 @@
           handleError = () => {
             btnText.textContent = window.AP_T.error;
             progressFill.style.width = '0%';
+            setIconProgress(0);
             button.classList.remove('downloading');
             if (iconContainer) iconContainer.classList.remove('downloading-icon');
             setTimeout(() => { isDownloading = false; btnText.textContent = originalBtnText; }, 1800);
@@ -509,6 +517,7 @@
     function handleError() {
       btnText.textContent = window.AP_T.error;
       progressFill.style.width = '0%';
+      setIconProgress(0);
       button.classList.remove('downloading');
       if (iconContainer) iconContainer.classList.remove('downloading-icon');
       setTimeout(() => { isDownloading = false; btnText.textContent = originalBtnText; }, 1800);
