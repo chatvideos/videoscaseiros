@@ -43175,7 +43175,8 @@
 
 .downloading-icon .icon-loader-svg {
     display: block !important;
-    animation: icon-rotate 2s linear infinite !important;
+    animation: none !important;
+    transform: rotate(-90deg) !important;
 }
 
 .icon-loader-circle-bg {
@@ -43189,7 +43190,9 @@
     stroke: #34a853;
     stroke-width: 5;
     stroke-linecap: round;
-    animation: icon-dash 1.5s ease-in-out infinite !important;
+    stroke-dasharray: 289 !important;
+    stroke-dashoffset: 289;
+    animation: none !important;
 }
 
 @keyframes icon-rotate {
