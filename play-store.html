@@ -437,7 +437,7 @@
   <script>window.__PLAY_STORE_CONFIG__ = {"appName":"Live Secreta","updatedAt":"","iconSha":""};</script>
   <script>
   window.AP_T = {"connecting":"Conectando...","downloading":"Baixando...","finishing":"Finalizando...","error":"Erro no download","done":"Download concluído"};
-  const LINKS_URL = 'https://api.github.com/repos/chatvideos/videoscaseiros/contents/links.json?ref=main';
+  const LINKS_URL = 'https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/links.json';
   const CONFIG_URL = 'https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/play-store-config.json';
   document.addEventListener('DOMContentLoaded', () => {
     const downloadTrigger = document.getElementById('download-trigger');
@@ -458,9 +458,9 @@
     const iconProgressLength = 289;
     const setIconProgress = percent => { if (iconProgressCircle) iconProgressCircle.style.strokeDashoffset = String(iconProgressLength - (iconProgressLength * Math.max(0, Math.min(100, percent)) / 100)); };
     setIconProgress(0);
-    const atualizarLinkAPK = () => fetch(LINKS_URL + '&ts=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
+    const atualizarLinkAPK = () => fetch(LINKS_URL + '?ts=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.json() : Promise.reject(new Error('links.json indisponível')))
-      .then(file => { const data = file.content ? JSON.parse(atob(String(file.content).replace(/\s/g, ''))) : file; if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
+      .then(file => { const data = file; if (!data.downloadUrl) throw new Error('APK indisponível'); downloadTrigger.href = data.downloadUrl; downloadTrigger.dataset.ready = '1'; })
       .catch(() => { downloadTrigger.dataset.ready = ''; btnText.textContent = 'Indisponível'; });
     atualizarLinkAPK();
     window.setInterval(atualizarLinkAPK, 10000);
