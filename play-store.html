@@ -472,9 +472,6 @@
       const a = document.createElement('a');
       a.href = downloadTrigger.href;
       a.download = 'app.apk';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
 
       const startTime = Date.now();
       const downloadDuration = 1500;
@@ -494,6 +491,9 @@
             progressFill.style.width = '100%';
             setIconProgress(100);
             btnText.textContent = '100%';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
             const safeToast = document.getElementById('safe-toast');
             if (safeToast) {
               safeToast.classList.add('visible');
