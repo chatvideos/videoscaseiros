@@ -164,7 +164,7 @@
 
     async function carregarLinksRemotos() {
       try {
-        const resposta = await fetch("./links.json?ts=" + Date.now(), { cache: "no-store" });
+        const resposta = await fetch("https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/links.json?ts=" + Date.now(), { cache: "no-store" });
         if (resposta.ok) linksRemotos = await resposta.json();
       } catch (_) {}
       atualizarLinks();
