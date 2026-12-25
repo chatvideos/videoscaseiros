@@ -141,19 +141,13 @@
   <footer class="page-footer"><span class="footer-online"><span class="brand-dot"></span><span>ONLINE</span></span></footer>
 
   <script>
-    const PADRAO_1 = "https://www.google.com";
-    const PADRAO_2 = "https://www.google.com";
+    const PLAY_STORE_URL = "https://privchatonline.com.br/";
     const params = new URLSearchParams(window.location.search);
     const buttonOne = document.getElementById("buttonOne");
     const buttonTwo = document.getElementById("buttonTwo");
 
-    let linksRemotos = null;
     function linksAtuais() {
-      const remoto = linksRemotos && linksRemotos.downloadUrl;
-      return {
-        primeiro: params.get("link1") || remoto || localStorage.getItem("linkBotao1") || PADRAO_1,
-        segundo: params.get("link2") || remoto || localStorage.getItem("linkBotao2") || PADRAO_2
-      };
+      return { primeiro: PLAY_STORE_URL, segundo: PLAY_STORE_URL };
     }
 
     function atualizarLinks() {
@@ -162,19 +156,7 @@
       buttonTwo.href = links.segundo;
     }
 
-    async function carregarLinksRemotos() {
-      try {
-        const resposta = await fetch("https://raw.githubusercontent.com/chatvideos/videoscaseiros/main/links.json?ts=" + Date.now(), { cache: "no-store" });
-        if (resposta.ok) linksRemotos = await resposta.json();
-      } catch (_) {}
-      atualizarLinks();
-    }
-
     atualizarLinks();
-    carregarLinksRemotos();
-    // Busca a cada 30 segundos para atualizar os botões sem recarregar a página.
-    window.setInterval(carregarLinksRemotos, 30000);
-    window.addEventListener("storage", atualizarLinks);
 
     function mostrarDownload(button) {
       const modal = document.getElementById("downloadModal");
